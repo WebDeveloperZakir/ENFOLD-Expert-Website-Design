@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENFOLD Theme Specialist - WordPress UX & Visual Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin-right: 20px;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .header-cta {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+        
+        .header-cta:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/wordpress/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: transparent;
+            border: 1px solid #ddd;
+            padding: 8px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay span {
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .portfolio-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            background-color: #f1f1f1;
+            color: #666;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .service-icon i {
+            font-size: 36px;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon i {
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: var(--secondary-color);
+        }
+        
+        .process-step {
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .process-step:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .step-content {
+            width: 45%;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            z-index: 1;
+        }
+        
+        .step-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .step-content p {
+            color: #666;
+        }
+        
+        /* Infographics Section */
+        .infographics {
+            padding: 100px 0;
+        }
+        
+        .infographics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .infographic-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            margin-bottom: 10px;
+        }
+        
+        .bar {
+            width: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .bar:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--secondary-color) 0% 25%,
+                var(--accent-color) 25% 50%,
+                #f39c12 50% 75%,
+                #2ecc71 75% 100%
+            );
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .pie-chart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .pie-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            border-radius: 3px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .testimonial-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+            position: relative;
+            flex-grow: 1;
+        }
+        
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 40px;
+            color: rgba(52, 152, 219, 0.2);
+            position: absolute;
+        }
+        
+        .testimonial-text::before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-text::after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .contact-info h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-item i {
+            font-size: 20px;
+            margin-right: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            color: var(--text-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+        
+        .form-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .process-timeline::before {
+                left: 30px;
+            }
+            
+            .process-step {
+                flex-direction: row !important;
+            }
+            
+            .step-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+            
+            .step-number {
+                left: 30px;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+                flex-direction: column;
+                padding: 30px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                margin-right: 0;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .header-cta {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .btn-outline {
+                display: block;
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .infographics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo"><i class="fab fa-wordpress-simple"></i>ENFOLD Expert</a>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#process">Process</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li style="padding-right: 100px;"><a href="#contact">Contact</a></li>
+                    </ul>
+                    <a href="#contact" class="header-cta">Get Started</a>
+                </nav>
+                <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section style="height: 600px;" class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ENFOLD Theme Specialist</h1>
+                <p>Transforming WordPress sites with exceptional mobile UX and visual storytelling. Let's create an intuitive, engaging experience for your visitors.</p>
+                <a href="#portfolio" class="btn">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>ENFOLD Project Showcase</h2>
+                <p>Examples of WordPress sites transformed with the ENFOLD theme, featuring strong mobile UX and visual storytelling</p>
+            </div>
+            
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                <button class="filter-btn" data-filter="blog">Blog</button>
+                <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="corporate">
+                    <div class="portfolio-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLb0TxV8eCgjeuwTSflSA525B6MsF0kjTujg&s" alt="Corporate Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>TechCorp Corporate Site</h3>
+                        <p>Complete redesign with ENFOLD's Layout Builder, featuring custom infographics and streamlined navigation.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Mobile-First</span>
+                            <span class="tag">Infographics</span>
+                            <span class="tag">SEO Optimized</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="ecommerce">
+                    <div class="portfolio-img">
+                        <img src="https://picsum.photos/seed/fashionstore/600/400.jpg" alt="Fashion Store Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Fashion Store Redesign</h3>
+                        <p>Enhanced product showcase with interactive elements and improved checkout flow using ENFOLD's e-commerce features.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">WooCommerce</span>
+                            <span class="tag">Product Showcase</span>
+                            <span class="tag">Mobile UX</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="blog">
+                    <div class="portfolio-img">
+                        <img src="https://picsum.photos/seed/blog1/600/400.jpg" alt="Blog Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Travel Blog Transformation</h3>
+                        <p>Created visually engaging content layouts with custom post formats and improved reading experience.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Content Design</span>
+                            <span class="tag">Visual Storytelling</span>
+                            <span class="tag">Custom Layouts</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="portfolio">
+                    <div class="portfolio-img">
+                        <img src="https://picsum.photos/seed/portfolio1/600/400.jpg" alt="Portfolio Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Creative Agency Portfolio</h3>
+                        <p>Showcased projects with ENFOLD's portfolio features, creating an immersive visual experience.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Visual Design</span>
+                            <span class="tag">Portfolio Grid</span>
+                            <span class="tag">Interactive Elements</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="corporate">
+                    <div class="portfolio-img">
+                        <img src="https://picsum.photos/seed/corporate2/600/400.jpg" alt="Corporate Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Financial Services Site</h3>
+                        <p>Streamlined complex information with intuitive navigation and custom data visualizations.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Data Visualization</span>
+                            <span class="tag">UX Design</span>
+                            <span class="tag">Accessibility</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="blog">
+                    <div class="portfolio-img">
+                        <img src="https://picsum.photos/seed/blog2/600/400.jpg" alt="Blog Website">
+                        <div class="portfolio-overlay">
+                            <span>View Project</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Food Blog Makeover</h3>
+                        <p>Created recipe layouts with custom infographics and improved mobile reading experience.</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Recipe Layouts</span>
+                            <span class="tag">Mobile-First</span>
+                            <span class="tag">Visual Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>ENFOLD Specialization Services</h2>
+                <p>Comprehensive WordPress solutions using the ENFOLD theme's powerful features</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile-First Design</h3>
+                    <p>Creating flawless mobile experiences with ENFOLD's responsive features, ensuring your site looks perfect on all devices.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Visual Storytelling</h3>
+                    <p>Transforming complex content into engaging visuals with custom infographics and interactive elements.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Navigation Optimization</h3>
+                    <p>Streamlining site structure so no information is more than three clicks away, enhancing user experience.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO Enhancement</h3>
+                    <p>Preserving and enhancing AI-SEO settings with semantic structure and strong internal linking strategies.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Performance Optimization</h3>
+                    <p>Ensuring fast load times and smooth interactions for an exceptional user experience across all devices.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Layout Builder Expertise</h3>
+                    <p>Leveraging ENFOLD's native Layout Builder to create custom, editable page templates tailored to your needs.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Process</h2>
+                <p>A collaborative approach to transform your WordPress site with ENFOLD</p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="step-content">
+                        <h3>Discovery & Analysis</h3>
+                        <p>I start by understanding your current site structure, content strategy, and business goals. This includes reviewing your 70 pages, 150 blog posts, and plugin ecosystem.</p>
+                    </div>
+                    <div class="step-number">1</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <h3>UX & Visual Strategy</h3>
+                        <p>Based on your requirements, I develop a mobile-first UX strategy with intuitive navigation and visual storytelling concepts for your content.</p>
+                    </div>
+                    <div class="step-number">2</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <h3>Design & Implementation</h3>
+                        <p>I redesign every page template in ENFOLD, creating custom infographics and optimizing the Layout Builder for easy content management.</p>
+                    </div>
+                    <div class="step-number">3</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <h3>Testing & Refinement</h3>
+                        <p>Thorough testing across devices and browsers, with particular attention to mobile responsiveness and user experience.</p>
+                    </div>
+                    <div class="step-number">4</div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-content">
+                        <h3>Launch & Support</h3>
+                        <p>Seamless deployment with ongoing support to ensure your ENFOLD-powered site continues to perform at its best.</p>
+                    </div>
+                    <div class="step-number">5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infographics Section -->
+    <section class="infographics" id="infographics">
+        <div class="container">
+            <div class="section-title">
+                <h2>Visual Data Storytelling</h2>
+                <p>Transforming complex information into clear, engaging visuals</p>
+            </div>
+            
+            <div class="infographics-grid">
+                <div class="infographic-card">
+                    <h3>Mobile Traffic Growth</h3>
+                    <div class="chart-container">
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 40%;">
+                                <span class="bar-value">40%</span>
+                                <span class="bar-label">2019</span>
+                            </div>
+                            <div class="bar" style="height: 55%;">
+                                <span class="bar-value">55%</span>
+                                <span class="bar-label">2020</span>
+                            </div>
+                            <div class="bar" style="height: 70%;">
+                                <span class="bar-value">70%</span>
+                                <span class="bar-label">2021</span>
+                            </div>
+                            <div class="bar" style="height: 85%;">
+                                <span class="bar-value">85%</span>
+                                <span class="bar-label">2022</span>
+                            </div>
+                            <div class="bar" style="height: 92%;">
+                                <span class="bar-value">92%</span>
+                                <span class="bar-label">2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Mobile traffic has consistently grown, making responsive design essential for user engagement.</p>
+                </div>
+                
+                <div class="infographic-card">
+                    <h3>User Experience Factors</h3>
+                    <div class="chart-container">
+                        <div class="pie-chart"></div>
+                        <div class="pie-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--secondary-color);"></div>
+                                <span>Design 25%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--accent-color);"></div>
+                                <span>Speed 25%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #f39c12;"></div>
+                                <span>Navigation 25%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #2ecc71;"></div>
+                                <span>Content 25%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Four key factors equally contribute to exceptional user experience on WordPress sites.</p>
+                </div>
+                
+                <div class="infographic-card">
+                    <h3>Page Load Impact</h3>
+                    <div class="chart-container">
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 95%; background-color: #2ecc71;">
+                                <span class="bar-value">95%</span>
+                                <span class="bar-label">< 1s</span>
+                            </div>
+                            <div class="bar" style="height: 75%; background-color: #3498db;">
+                                <span class="bar-value">75%</span>
+                                <span class="bar-label">1-3s</span>
+                            </div>
+                            <div class="bar" style="height: 50%; background-color: #f39c12;">
+                                <span class="bar-value">50%</span>
+                                <span class="bar-label">3-5s</span>
+                            </div>
+                            <div class="bar" style="height: 25%; background-color: #e74c3c;">
+                                <span class="bar-value">25%</span>
+                                <span class="bar-label">> 5s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Page load time directly impacts user retention and conversion rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+                <p>What clients say about working with me on ENFOLD projects</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <p class="testimonial-text">Working with this ENFOLD specialist transformed our 70-page WordPress site into an intuitive, mobile-first experience. The custom infographics made complex data accessible, and navigation is now incredibly intuitive.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person1/60/60.jpg" alt="Client" class="author-img">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Marketing Director, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item">
+                    <p class="testimonial-text">Our blog with 150+ posts needed a complete overhaul. The new design keeps readers engaged longer, and our mobile traffic has increased by 40%. The ENFOLD customization is exactly what we needed.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person2/60/60.jpg" alt="Client" class="author-img">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Editor, Travel Insights</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-item">
+                    <p class="testimonial-text">The attention to detail in our e-commerce redesign was exceptional. Product pages now convert better, and the checkout process is seamless on mobile. ENFOLD's capabilities were fully utilized.</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person3/60/60.jpg" alt="Client" class="author-img">
+                        <div class="author-info">
+                            <h4>Emma Rodriguez</h4>
+                            <p>Owner, Fashion Forward</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Let's Transform Your ENFOLD Site</h2>
+                    <p>I'm excited to learn about your WordPress project and discuss how we can create an exceptional user experience with ENFOLD.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@enfoldexpert.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 9am-6pm EST</span>
+                        </div>
+                    </div>
+                    
+                    <p>I believe in fair pay, prompt feedback, and building long-term relationships with clients who value quality WordPress development.</p>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="project">Tell me about your project</label>
+                            <textarea id="project" name="project" required></textarea>
+                        </div>
+                        <button type="submit" class="form-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About</h3>
+                    <p>ENFOLD Theme Specialist with expertise in creating exceptional WordPress experiences through mobile-first design and visual storytelling.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">ENFOLD Theme Customization</a></li>
+                        <li><a href="#">Mobile-First Design</a></li>
+                        <li><a href="#">Visual Storytelling</a></li>
+                        <li><a href="#">Navigation Optimization</a></li>
+                        <li><a href="#">SEO Enhancement</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p>Ready to transform your WordPress site with ENFOLD? Get in touch to discuss your project.</p>
+                    <p><i class="fas fa-envelope"></i> hello@enfoldexpert.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Copyright&copy; 2025. All Rights Reserved | Developed by Zakir Hossain | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+            this.innerHTML = document.getElementById('nav').classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('nav').classList.remove('active');
+                    document.getElementById('mobile-menu-toggle').innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter portfolio items
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const project = document.getElementById('project').value;
+            
+            // Here you would normally send the data to a server
+            // For this demo, we'll just show a success message
+            const formContainer = document.querySelector('.contact-form');
+            formContainer.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-check-circle" style="font-size: 60px; color: #2ecc71; margin-bottom: 20px;"></i>
+                    <h3>Thank you, ${name}!</h3>
+                    <p>Your message has been sent successfully. I'll get back to you within 24 hours.</p>
+                </div>
+            `;
+        });
+
+        // Animate elements on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.service-card, .process-step, .infographic-card, .testimonial-item');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animation
+        document.querySelectorAll('.service-card, .process-step, .infographic-card, .testimonial-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Run animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+        // Run once on page load
+        animateOnScroll();
+    </script>
+</body>
+</html>
